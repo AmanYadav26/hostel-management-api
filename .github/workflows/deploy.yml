@@ -42,3 +42,7 @@ jobs:
           push: true
           # Replace 'yourusername' with your actual Docker Hub username below
           tags: dragonova/hostel-management-api:latest
+
+
+      - name: Trigger Render Deployment
+        run: curl -X POST "${{ secrets.RENDER_DEPLOY_HOOK_URL }}"

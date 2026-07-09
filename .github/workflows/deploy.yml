@@ -1,0 +1,44 @@
+name: CI/CD Hostel API Pipeline
+
+# Trigger this pipeline every time code is pushed to the main branch
+on:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Pull down your project code from GitHub onto the virtual server
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      # 2. Install Java 17 (Eclipse Temurin) on the virtual server
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: maven
+
+      # 3. Build the JAR file automatically (runs your tests too)
+      - name: Compile and Test Application
+        run: mvn clean package
+
+      # 4. Log in to your personal Docker Hub account securely
+      - name: Log in to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      # 5. Build your Dockerfile and push it to Docker Hub automatically
+      - name: Build and Push Docker Image
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          file: ./Dockerfile
+          push: true
+          # Replace 'yourusername' with your actual Docker Hub username below
+          tags: yourusername/hostel-management-api:latest

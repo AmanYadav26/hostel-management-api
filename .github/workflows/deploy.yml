@@ -41,4 +41,4 @@ jobs:
           file: ./Dockerfile
           push: true
           # Replace 'yourusername' with your actual Docker Hub username below
-          tags: yourusername/hostel-management-api:latest
+          tags: dragonova/hostel-management-api:latest
